@@ -118,10 +118,15 @@
   .portrait img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) contrast(1.03)}
   @media(max-width:560px){.portrait{width:78px;height:78px}}
   .affil{
-    margin-top:22px;font-size:14px;color:var(--muted);
-    border-top:1px solid var(--line);padding-top:18px;max-width:46ch;
+    margin-top:26px;border-top:1px solid var(--line);padding-top:20px;max-width:54ch;
   }
-  .affil .kr{color:var(--muted-2)}
+  .affil-item{
+    display:grid;grid-template-columns:62px 1fr;gap:16px;
+    padding:8px 0;font-size:13.5px;color:var(--paper);opacity:.88;
+  }
+  .affil-item .when{font-family:'Space Mono',monospace;font-size:12px;color:var(--cherenkov)}
+  .affil-item .what .kr{color:var(--muted-2);font-size:12.5px}
+  @media(max-width:560px){.affil-item{grid-template-columns:52px 1fr;gap:10px}}
   .hero .tagline{
     font-family:'Fraunces',serif;font-style:italic;font-weight:300;
     font-size:clamp(20px,3vw,30px);color:var(--paper);opacity:.92;
@@ -228,6 +233,47 @@
   footer .contact{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2}
   footer .contact a{border:1px solid var(--line-strong);border-radius:100px;padding:11px 22px;font-size:13.5px;transition:.25s}
   footer .contact a:hover{border-color:var(--cherenkov);color:var(--cherenkov)}
+  .contact-trigger{
+    border:1px solid var(--cherenkov);border-radius:100px;padding:11px 22px;font-size:13.5px;
+    background:rgba(60,230,240,.08);color:var(--cherenkov);font-family:inherit;cursor:pointer;
+    transition:.25s;
+  }
+  .contact-trigger:hover{background:rgba(60,230,240,.16);box-shadow:0 0 22px rgba(60,230,240,.25)}
+
+  /* ---------- contact modal ---------- */
+  .modal-overlay{
+    position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+    background:rgba(4,6,10,.7);backdrop-filter:blur(6px);
+    opacity:0;pointer-events:none;transition:opacity .25s ease;padding:24px;
+  }
+  .modal-overlay.open{opacity:1;pointer-events:auto}
+  .modal-card{
+    position:relative;width:100%;max-width:380px;
+    background:linear-gradient(165deg,var(--ink-3),var(--ink-2));
+    border:1px solid var(--line-strong);border-radius:20px;
+    padding:36px 30px 30px;
+    box-shadow:0 30px 80px rgba(0,0,0,.5), 0 0 60px rgba(60,230,240,.12);
+    transform:translateY(14px) scale(.97);transition:transform .25s ease;
+  }
+  .modal-overlay.open .modal-card{transform:translateY(0) scale(1)}
+  .modal-close{
+    position:absolute;top:16px;right:16px;width:30px;height:30px;border-radius:50%;
+    border:1px solid var(--line-strong);background:transparent;color:var(--muted);
+    font-size:13px;cursor:pointer;transition:.2s;
+  }
+  .modal-close:hover{color:var(--cherenkov);border-color:var(--cherenkov)}
+  .modal-eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--cherenkov)}
+  .modal-name{font-family:'Fraunces',serif;font-size:24px;margin-top:10px;margin-bottom:22px}
+  .modal-name .kr{font-size:.62em;color:var(--muted);margin-left:.5em}
+  .contact-list{list-style:none}
+  .contact-list li{
+    display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+    padding:14px 0;border-top:1px solid var(--line);
+  }
+  .contact-list li:first-child{border-top:none}
+  .c-label{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2)}
+  .contact-list a, .contact-list .c-val{font-size:15px;color:var(--paper)}
+  .contact-list a:hover{color:var(--cherenkov)}
   footer .fine{margin-top:46px;font-size:12.5px;color:var(--muted-2);position:relative;z-index:2;line-height:1.7}
 
   @media(prefers-reduced-motion:reduce){
@@ -270,7 +316,13 @@
       <span class="chip">Educator <span class="kr">교육자</span></span>
       <span class="chip">Regional Health-Policy Voice <span class="kr">지역의료정책</span></span>
     </div>
-    <div class="affil">Dongnam Institute of Radiological &amp; Medical Sciences <span class="kr">(동남권원자력의학원 · DIRAMS)</span></div>
+    <div class="affil">
+      <div class="affil-item"><span class="when">2025–</span><span class="what">Director, Strategic R&amp;D <span class="kr">(전략연구개발부 부장)</span> · DIRAMS</span></div>
+      <div class="affil-item"><span class="when">2019–</span><span class="what">Chief, Dept. of Radiation Oncology <span class="kr">(방사선종양학과 과장)</span> · DIRAMS</span></div>
+      <div class="affil-item"><span class="when">2022–25</span><span class="what">Director, International Healthcare Center <span class="kr">(국제진료센터 센터장)</span></span></div>
+      <div class="affil-item"><span class="when">2015</span><span class="what">Visiting fellow, Memorial Sloan Kettering Cancer Center <span class="kr">(미국)</span></span></div>
+      <div class="affil-item"><span class="when">2012–16</span><span class="what">Residency, Radiation Oncology · Seoul National University Hospital <span class="kr">(서울대학교병원)</span></span></div>
+    </div>
   </div>
   <div class="scroll-cue">SCROLL<div class="line"></div></div>
 </header>
@@ -530,15 +582,47 @@
   <div class="contact">
     <a href="#work">The Work</a>
     <a href="https://www.dirams.re.kr/kor/doctor/detail.do?treatIdx=17" target="_blank" rel="noopener">DIRAMS Profile</a>
+    <button type="button" class="contact-trigger" onclick="document.getElementById('contactModal').classList.add('open')">Contact</button>
   </div>
-  <div class="fine">© 2026 Tosol Yu (유도솔). All rights reserved.<br>Built as a personal academic profile · contact details to be added.</div>
+  <div class="fine">© 2026 Tosol Yu (유도솔). All rights reserved.<br>Personal academic profile.</div>
 </footer>
+
+<!-- ================= CONTACT MODAL ================= -->
+<div id="contactModal" class="modal-overlay" onclick="if(event.target===this) this.classList.remove('open')">
+  <div class="modal-card">
+    <button type="button" class="modal-close" aria-label="Close" onclick="document.getElementById('contactModal').classList.remove('open')">✕</button>
+    <div class="modal-eyebrow">Get in touch</div>
+    <div class="modal-name">Tosol&nbsp;Yu <span class="kr">유도솔</span></div>
+    <ul class="contact-list">
+      <li>
+        <span class="c-label">Email</span>
+        <a href="mailto:tosolyu@dirams.re.kr">tosolyu@dirams.re.kr</a>
+      </li>
+      <li>
+        <span class="c-label">Tel</span>
+        <a href="tel:+82517205052">051-720-5052</a>
+      </li>
+      <li>
+        <span class="c-label">KakaoTalk</span>
+        <span class="c-val">tosolyu</span>
+      </li>
+      <li>
+        <span class="c-label">Instagram</span>
+        <a href="https://instagram.com/tosolyu" target="_blank" rel="noopener">@tosolyu</a>
+      </li>
+    </ul>
+  </div>
+</div>
 
 <script>
   const io = new IntersectionObserver((entries)=>{
     entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
   },{threshold:0.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape') document.getElementById('contactModal').classList.remove('open');
+  });
 </script>
 </body>
 </html>
