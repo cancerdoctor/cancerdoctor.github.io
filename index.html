@@ -66,6 +66,36 @@
   nav .links a:hover{color:var(--cherenkov)}
   @media(max-width:760px){nav .links{display:none}}
 
+  /* ---------- mobile floating quick-nav ---------- */
+  .mobile-fab{position:fixed;right:18px;bottom:24px;z-index:60;display:none}
+  @media(max-width:760px){.mobile-fab{display:block}}
+  .fab-btn{
+    width:54px;height:54px;border-radius:50%;
+    border:1px solid var(--line-strong);background:var(--ink);
+    box-shadow:0 10px 28px rgba(12,22,38,.16), 0 0 0 1px rgba(255,255,255,.6) inset;
+    cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    backdrop-filter:blur(10px);transition:box-shadow .2s,transform .2s;
+  }
+  .fab-btn:active{transform:scale(.94)}
+  .fab-btn span{width:19px;height:2px;background:var(--cherenkov);border-radius:2px;transition:transform .25s,opacity .25s}
+  .fab-btn.is-open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .fab-btn.is-open span:nth-child(2){opacity:0}
+  .fab-btn.is-open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .mobile-nav-panel{
+    position:absolute;bottom:66px;right:0;min-width:188px;
+    background:rgba(255,255,255,.92);backdrop-filter:blur(14px);
+    border:1px solid var(--line-strong);border-radius:16px;
+    padding:8px;display:flex;flex-direction:column;gap:2px;
+    box-shadow:0 16px 40px rgba(12,22,38,.18);
+    opacity:0;transform:translateY(10px) scale(.96);pointer-events:none;
+    transition:opacity .2s ease,transform .2s ease;
+  }
+  .mobile-nav-panel.open{opacity:1;transform:none;pointer-events:auto}
+  .mobile-nav-panel a{
+    padding:12px 16px;font-size:14.5px;color:var(--paper);border-radius:10px;
+  }
+  .mobile-nav-panel a:active{background:var(--ink-2);color:var(--cherenkov)}
+
   /* ---------- hero ---------- */
   .hero{min-height:100vh;display:flex;align-items:center;padding-top:62px;overflow:hidden}
   .hero .glow{
@@ -195,6 +225,8 @@
   .pub:hover{background:rgba(12,22,38,.02)}
   .pub .yr{font-family:'Space Mono',monospace;font-size:14px;color:var(--cherenkov)}
   .pub .title{font-size:15.5px;line-height:1.5}
+  .pub .title a{color:var(--paper);border-bottom:1px solid var(--line-strong);transition:color .2s,border-color .2s}
+  .pub .title a:hover{color:var(--cherenkov);border-color:var(--cherenkov)}
   .pub .venue{display:block;color:var(--muted);font-size:13.5px;margin-top:5px;font-style:italic}
   .pub .role{font-family:'Space Mono',monospace;font-size:11px;color:var(--muted-2);letter-spacing:.06em;white-space:nowrap;text-transform:uppercase;text-align:right}
   @media(max-width:680px){.pub{grid-template-columns:62px 1fr}.pub .role{grid-column:2;text-align:left;margin-top:2px}}
@@ -304,6 +336,20 @@
   </div>
 </nav>
 
+<!-- Mobile floating quick-nav -->
+<div class="mobile-fab">
+  <div id="mobileNavPanel" class="mobile-nav-panel">
+    <a href="#work" onclick="document.getElementById('mobileNavPanel').classList.remove('open')">The Work</a>
+    <a href="#frontiers" onclick="document.getElementById('mobileNavPanel').classList.remove('open')">Research</a>
+    <a href="#publications" onclick="document.getElementById('mobileNavPanel').classList.remove('open')">Publications</a>
+    <a href="#path" onclick="document.getElementById('mobileNavPanel').classList.remove('open')">Path</a>
+    <a href="#contact" onclick="document.getElementById('mobileNavPanel').classList.remove('open')">Contact</a>
+  </div>
+  <button type="button" class="fab-btn" aria-label="Quick navigation" onclick="document.getElementById('mobileNavPanel').classList.toggle('open'); this.classList.toggle('is-open')">
+    <span></span><span></span><span></span>
+  </button>
+</div>
+
 <!-- ================= HERO ================= -->
 <header class="hero">
   <div class="glow"></div>
@@ -341,28 +387,28 @@
     <div class="reveal">
       <div class="eyebrow">What he actually does</div>
       <h2 class="section-title">Aiming light at cancer — and protecting everything around it.</h2>
-      <p class="lead">Radiation therapy destroys tumors with precisely shaped beams while sparing healthy tissue — one of the three pillars of cancer care, alongside surgery and chemotherapy. Dr. Yu doesn't just deliver that treatment. He builds the machines behind it, runs the clinical trials that prove they work, and asks what the next generation of radiation should look like.</p>
+      <p class="lead">Radiation therapy destroys tumors with precisely shaped beams while sparing healthy tissue — one of the three pillars of cancer care, alongside surgery and chemotherapy. We don't just deliver that treatment. We build the machines behind it, run the clinical trials that prove they work, and ask what the next generation of radiation should look like.</p>
     </div>
     <div class="work-grid reveal">
       <div class="work-cell">
         <div class="num">01</div>
-        <h3>He builds the technology, not just uses it</h3>
-        <p>In 2019 his team designed and fired up Korea's first FLASH radiotherapy research system from scratch — an experimental platform for radiation delivered in a fraction of a second.</p>
+        <h3>We build the technology, not just use it</h3>
+        <p>In 2019 our team designed and fired up Korea's first FLASH radiotherapy research system from scratch — an experimental platform for radiation delivered in a fraction of a second.</p>
       </div>
       <div class="work-cell">
         <div class="num">02</div>
-        <h3>He proves it in patients</h3>
+        <h3>We prove it in patients</h3>
         <p>Two prospective clinical trials — using gentle airway pressure to expand the lungs and steady a tumor during treatment — published in international journals, turning a clever idea into approved practice.</p>
       </div>
       <div class="work-cell">
         <div class="num">03</div>
-        <h3>He chases the science underneath</h3>
-        <p>From the tiny vesicles tumors release into the blood, to the gut microbes that may change how radiation works, his lab follows cancer down to its molecular signals.</p>
+        <h3>We chase the science underneath</h3>
+        <p>From the tiny vesicles tumors release into the blood, to the gut microbes that may change how radiation works, our lab follows cancer down to its molecular signals.</p>
       </div>
       <div class="work-cell">
         <div class="num">04</div>
-        <h3>He brings it home to his region</h3>
-        <p>As a strategic R&D director at a national institute, he turns frontier research into care and policy for the people of Korea's southeast (부울경) — and beyond.</p>
+        <h3>We bring it home to our region</h3>
+        <p>As a strategic R&amp;D director at a national institute, our lab's PI turns frontier research into care and policy for the people of Korea's southeast (부울경) — and beyond.</p>
       </div>
     </div>
   </div>
@@ -404,7 +450,7 @@
         <div class="tag">FLASH-RT</div>
         <div>
           <h3>Can a whole course of radiation be delivered faster than a blink?</h3>
-          <p><span class="hook">FLASH radiotherapy delivers radiation at ultra-high speed</span> — and early evidence suggests it may spare healthy tissue in a way conventional treatment can't. Dr. Yu built Korea's first FLASH research platform and was first in the country to publish its preclinical effects on the blood and immune system <span class="kr">(Radiation Research, 2025)</span>.</p>
+          <p><span class="hook">FLASH radiotherapy delivers radiation at ultra-high speed</span> — and early evidence suggests it may spare healthy tissue in a way conventional treatment can't. We built Korea's first FLASH research platform and were first in the country to publish its preclinical effects on the blood and immune system <span class="kr">(Radiation Research, 2025)</span>.</p>
         </div>
       </div>
       <div class="frontier">
@@ -418,7 +464,7 @@
         <div class="tag">LIQUID BIOPSY</div>
         <div>
           <h3>What is a tumor whispering into the bloodstream?</h3>
-          <p>Tumors release nanoscale packages called extracellular vesicles. By reading them from a simple blood — or even saliva — sample over the course of treatment, his team hunts for early signals of resistance, spread, and side effects.</p>
+          <p>Tumors release nanoscale packages called extracellular vesicles. By reading them from a simple blood — or even saliva — sample over the course of treatment, our team hunts for early signals of resistance, spread, and side effects.</p>
         </div>
       </div>
       <div class="frontier">
@@ -432,7 +478,7 @@
         <div class="tag">SPACE MEDICINE</div>
         <div>
           <h3>What does radiation do to a body far from Earth?</h3>
-          <p>Radiation biology doesn't stop at the clinic. Dr. Yu also works at the frontier of space medicine — studying how cosmic and ionizing radiation affect human biology, with findings headed for a leading international journal.</p>
+          <p>Radiation biology doesn't stop at the clinic. We also work at the frontier of space medicine — studying how cosmic and ionizing radiation affect human biology, with findings headed for a leading international journal.</p>
         </div>
       </div>
     </div>
@@ -450,60 +496,60 @@
     <div class="pubs reveal">
       <div class="pub">
         <div class="yr">2025</div>
-        <div class="title">Effects of Ultra-High Dose-Rate Radiotherapy (FLASH-RT) on the Hematopoietic and Immune Systems: An Animal Study
+        <div class="title"><a href="https://pubmed.ncbi.nlm.nih.gov/?term=Effects+of+Ultra-High+Dose-Rate+Radiotherapy+Hematopoietic+Immune+Systems+Animal+Study" target="_blank" rel="noopener">Effects of Ultra-High Dose-Rate Radiotherapy (FLASH-RT) on the Hematopoietic and Immune Systems: An Animal Study</a>
           <span class="venue">Radiation Research — Korea's first published domestic FLASH experiment</span></div>
         <div class="role">First author</div>
       </div>
       <div class="pub">
         <div class="yr">2026</div>
-        <div class="title">A Phase I/II Trial of Continuous Positive Airway Pressure in Volumetric Modulated Arc Therapy for Breast Cancer
+        <div class="title"><a href="https://www.e-crt.org/journal/view.php?doi=10.4143/crt.2025.1281" target="_blank" rel="noopener">A Phase I/II Trial of Continuous Positive Airway Pressure in Volumetric Modulated Arc Therapy for Breast Cancer</a>
           <span class="venue">Cancer Research and Treatment</span></div>
         <div class="role">First author</div>
       </div>
       <div class="pub">
         <div class="yr">2024</div>
-        <div class="title">Quantitative and qualitative mutational impact of ionizing radiation on normal cells
+        <div class="title"><a href="https://pubmed.ncbi.nlm.nih.gov/38359788/" target="_blank" rel="noopener">Quantitative and qualitative mutational impact of ionizing radiation on normal cells</a>
           <span class="venue">Cell Genomics</span></div>
         <div class="role">Co-author</div>
       </div>
       <div class="pub">
         <div class="yr">2024</div>
-        <div class="title">Optimizing target &amp; diaphragmatic configuration and dosimetric benefit using CPAP in stereotactic radiotherapy for lung tumors
+        <div class="title"><a href="https://www.e-roj.org/journal/view.php?doi=10.3857%2Froj.2024.00101" target="_blank" rel="noopener">Optimizing target &amp; diaphragmatic configuration and dosimetric benefit using CPAP in stereotactic radiotherapy for lung tumors</a>
           <span class="venue">Radiation Oncology Journal</span></div>
         <div class="role">Corresponding</div>
       </div>
       <div class="pub">
         <div class="yr">2019</div>
-        <div class="title">Stereotactic body radiotherapy for centrally located primary non-small cell lung cancer: a meta-analysis
+        <div class="title"><a href="https://pubmed.ncbi.nlm.nih.gov/31029573/" target="_blank" rel="noopener">Stereotactic body radiotherapy for centrally located primary non-small cell lung cancer: a meta-analysis</a>
           <span class="venue">Clinical Lung Cancer</span></div>
         <div class="role">First author</div>
       </div>
       <div class="pub">
         <div class="yr">2019</div>
-        <div class="title">Treatment outcomes of stereotactic ablative radiation therapy for non-spinal bone metastases
+        <div class="title"><a href="https://pubmed.ncbi.nlm.nih.gov/31075040/" target="_blank" rel="noopener">Treatment outcomes of stereotactic ablative radiation therapy for non-spinal bone metastases</a>
           <span class="venue">The British Journal of Radiology</span></div>
         <div class="role">First author</div>
       </div>
       <div class="pub">
         <div class="yr">2018</div>
-        <div class="title">A phase I study of stereotactic ablative radiotherapy (SABR) for early-stage glottic cancer
+        <div class="title"><a href="https://pubmed.ncbi.nlm.nih.gov/29756264/" target="_blank" rel="noopener">A phase I study of stereotactic ablative radiotherapy (SABR) for early-stage glottic cancer</a>
           <span class="venue">The Laryngoscope</span></div>
         <div class="role">First author</div>
       </div>
       <div class="pub">
         <div class="yr">2016</div>
-        <div class="title">Radiosensitizing effect of lapatinib in HER2-positive breast cancer cells
+        <div class="title"><a href="https://pubmed.ncbi.nlm.nih.gov/27738326/" target="_blank" rel="noopener">Radiosensitizing effect of lapatinib in HER2-positive breast cancer cells</a>
           <span class="venue">Oncotarget</span></div>
         <div class="role">First author</div>
       </div>
       <div class="pub">
         <div class="yr">2015</div>
-        <div class="title">Pattern of care of anaplastic oligodendroglioma &amp; oligoastrocytoma in a Korean population (KROG 13-12)
+        <div class="title"><a href="https://pubmed.ncbi.nlm.nih.gov/25391968/" target="_blank" rel="noopener">Pattern of care of anaplastic oligodendroglioma &amp; oligoastrocytoma in a Korean population (KROG 13-12)</a>
           <span class="venue">Journal of Neuro-Oncology</span></div>
         <div class="role">First author</div>
       </div>
     </div>
-    <p class="pub-note">Full publication list available on request. Affiliations include Seoul National University Hospital (서울대학교병원) and Memorial Sloan Kettering Cancer Center (단기연수).</p>
+    <p class="pub-note">Titles link to PubMed or the publishing journal. Full publication list available on request. Affiliations include Seoul National University Hospital (서울대학교병원) and Memorial Sloan Kettering Cancer Center (단기연수).</p>
   </div>
 </section>
 
@@ -629,7 +675,18 @@
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
   document.addEventListener('keydown', (e)=>{
-    if(e.key === 'Escape') document.getElementById('contactModal').classList.remove('open');
+    if(e.key === 'Escape'){
+      document.getElementById('contactModal').classList.remove('open');
+      document.getElementById('mobileNavPanel').classList.remove('open');
+    }
+  });
+  document.addEventListener('click', (e)=>{
+    const fab = document.querySelector('.mobile-fab');
+    const panel = document.getElementById('mobileNavPanel');
+    if(fab && !fab.contains(e.target)) {
+      panel.classList.remove('open');
+      document.querySelector('.fab-btn')?.classList.remove('is-open');
+    }
   });
 </script>
 </body>
