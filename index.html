@@ -3,24 +3,25 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Tosol Yu (유도솔) — Radiation Oncologist & Clinician-Scientist</title>
-<meta name="description" content="Tosol Yu (유도솔), MD, PhD — radiation oncologist, clinician-scientist, educator, and regional health-policy voice. Treating cancer with invisible beams of light, and racing to make them faster, kinder, and smarter." />
+<title>Tosol Yu (유도솔) — Radiation Oncologist & Precision Radiation Oncology Lab</title>
+<meta name="description" content="Tosol Yu (유도솔), MD, PhD — radiation oncologist, clinician-scientist, and Principal Investigator of the Precision Radiation Oncology Lab. Treating cancer with invisible beams of light, and racing to make them faster, kinder, and smarter." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --ink:#080B11;
-    --ink-2:#0E141E;
-    --ink-3:#131B27;
-    --cherenkov:#3CE6F0;
-    --violet:#7E7BFF;
-    --paper:#EAF1F5;
-    --muted:#8392A3;
-    --muted-2:#5E6B7B;
-    --line:rgba(255,255,255,0.08);
-    --line-strong:rgba(255,255,255,0.14);
-    --glow:0 0 60px rgba(60,230,240,0.35);
+    --ink:#FFFFFF;
+    --ink-2:#F4F8FA;
+    --ink-3:#EAF1F4;
+    --cherenkov:#0B7F9C;
+    --cherenkov-glow:#22D3EE;
+    --violet:#6A63E8;
+    --paper:#0C1626;
+    --muted:#52606E;
+    --muted-2:#828F9C;
+    --line:rgba(12,22,38,0.09);
+    --line-strong:rgba(12,22,38,0.15);
+    --glow:0 0 60px rgba(34,211,238,0.25);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -55,7 +56,7 @@
   nav{
     position:fixed;top:0;left:0;right:0;z-index:50;
     backdrop-filter:blur(14px);
-    background:linear-gradient(180deg,rgba(8,11,17,.82),rgba(8,11,17,.45));
+    background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.72));
     border-bottom:1px solid var(--line);
   }
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
@@ -71,8 +72,8 @@
     position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);
     width:920px;height:920px;max-width:140vw;max-height:140vw;
     background:
-      radial-gradient(closest-side,rgba(60,230,240,.20),rgba(60,230,240,.06) 45%,transparent 72%),
-      radial-gradient(closest-side at 60% 60%,rgba(126,123,255,.16),transparent 70%);
+      radial-gradient(closest-side,rgba(34,211,238,.16),rgba(34,211,238,.05) 45%,transparent 72%),
+      radial-gradient(closest-side at 60% 60%,rgba(106,99,232,.12),transparent 70%);
     filter:blur(6px);pointer-events:none;z-index:0;
     animation:breathe 9s ease-in-out infinite;
   }
@@ -85,8 +86,8 @@
   }
   .beam::after{
     content:"";position:absolute;top:-20%;bottom:-20%;left:50%;width:1px;
-    background:linear-gradient(180deg,transparent,rgba(60,230,240,.55),transparent);
-    box-shadow:0 0 22px 3px rgba(60,230,240,.35);
+    background:linear-gradient(180deg,transparent,rgba(34,211,238,.45),transparent);
+    box-shadow:0 0 18px 2px rgba(34,211,238,.22);
     animation:sweep 7s ease-in-out infinite;
   }
   @keyframes sweep{0%{left:18%}50%{left:82%}100%{left:18%}}
@@ -100,7 +101,7 @@
   .hero h1{
     font-family:'Fraunces',serif;font-weight:300;
     font-size:clamp(46px,9vw,108px);line-height:.94;letter-spacing:-0.025em;
-    text-shadow:0 0 48px rgba(60,230,240,.22);
+    text-shadow:none;
   }
   .hero h1 .degree{
     font-family:'Space Mono',monospace;font-weight:400;
@@ -117,8 +118,14 @@
   }
   .portrait img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) contrast(1.03)}
   @media(max-width:560px){.portrait{width:78px;height:78px}}
+  .lab-line{
+    margin-top:30px;font-size:14.5px;color:var(--paper);
+    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  }
+  .lab-line strong{color:var(--cherenkov);font-weight:600}
+  .lab-line .kr{color:var(--muted-2);font-size:13px}
   .affil{
-    margin-top:26px;border-top:1px solid var(--line);padding-top:20px;max-width:54ch;
+    margin-top:18px;border-top:1px solid var(--line);padding-top:20px;max-width:54ch;
   }
   .affil-item{
     display:grid;grid-template-columns:62px 1fr;gap:16px;
@@ -138,7 +145,7 @@
   .chip{
     border:1px solid var(--line-strong);border-radius:100px;
     padding:8px 16px;font-size:13px;color:var(--paper);
-    background:rgba(255,255,255,.02);
+    background:rgba(12,22,38,.03);
   }
   .chip .kr{font-size:11.5px}
   .scroll-cue{
@@ -185,7 +192,7 @@
   /* ---------- publications ---------- */
   .pubs{margin-top:38px;border-top:1px solid var(--line)}
   .pub{display:grid;grid-template-columns:78px 1fr auto;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);transition:background .25s;}
-  .pub:hover{background:rgba(255,255,255,.015)}
+  .pub:hover{background:rgba(12,22,38,.02)}
   .pub .yr{font-family:'Space Mono',monospace;font-size:14px;color:var(--cherenkov)}
   .pub .title{font-size:15.5px;line-height:1.5}
   .pub .venue{display:block;color:var(--muted);font-size:13.5px;margin-top:5px;font-style:italic}
@@ -218,7 +225,7 @@
   .press-grid{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
   .press-grid a{
     border:1px solid var(--line-strong);border-radius:12px;padding:16px 20px;
-    flex:1 1 240px;transition:border-color .25s,background .25s;background:rgba(255,255,255,.01)
+    flex:1 1 240px;transition:border-color .25s,background .25s;background:var(--ink-2)
   }
   .press-grid a:hover{border-color:var(--cherenkov);background:rgba(60,230,240,.04)}
   .press-grid .outlet{font-family:'Space Mono',monospace;font-size:12px;color:var(--cherenkov);letter-spacing:.05em}
@@ -316,6 +323,7 @@
       <span class="chip">Educator <span class="kr">교육자</span></span>
       <span class="chip">Regional Health-Policy Voice <span class="kr">지역의료정책</span></span>
     </div>
+    <div class="lab-line">Principal Investigator, <strong>Precision Radiation Oncology Lab</strong><span class="kr">정밀 방사선종양학 연구실</span></div>
     <div class="affil">
       <div class="affil-item"><span class="when">2025–</span><span class="what">Director, Strategic R&amp;D <span class="kr">(전략연구개발부 부장)</span> · DIRAMS</span></div>
       <div class="affil-item"><span class="when">2019–</span><span class="what">Chief, Dept. of Radiation Oncology <span class="kr">(방사선종양학과 과장)</span> · DIRAMS</span></div>
@@ -578,7 +586,7 @@
 <footer id="contact">
   <div class="glow"></div>
   <div class="fname">Tosol&nbsp;Yu <span class="kr" style="font-size:.5em">유도솔</span></div>
-  <div class="ftitle">MD, PhD · Radiation Oncologist &amp; Clinician-Scientist<br>Dongnam Institute of Radiological &amp; Medical Sciences <span class="kr">(동남권원자력의학원 · DIRAMS)</span> · Busan, Korea</div>
+  <div class="ftitle">MD, PhD · Radiation Oncologist &amp; Clinician-Scientist<br>Principal Investigator, Precision Radiation Oncology Lab <span class="kr">(정밀 방사선종양학 연구실)</span><br>Dongnam Institute of Radiological &amp; Medical Sciences <span class="kr">(동남권원자력의학원 · DIRAMS)</span> · Busan, Korea</div>
   <div class="contact">
     <a href="#work">The Work</a>
     <a href="https://www.dirams.re.kr/kor/doctor/detail.do?treatIdx=17" target="_blank" rel="noopener">DIRAMS Profile</a>
